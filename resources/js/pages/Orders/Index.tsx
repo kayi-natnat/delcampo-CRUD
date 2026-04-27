@@ -1,0 +1,182 @@
+import { Head, Link } from '@inertiajs/react';
+import AppLayout from '@/layouts/app-layout';
+import type { BreadcrumbItem } from '@/types';
+
+import {
+    Card,
+    CardContent,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
+
+import {
+    Table,
+    TableBody,
+    TableCell,  
+    TableHead,
+    TableHeader,
+    TableRow,
+} from '@/components/ui/table';
+
+import { Button } from '@/components/ui/button';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    { title: 'Orders', href: '/orders' },
+];
+
+interface Order {
+    id: number;
+    status: string;
+    total_amount: number;
+    created_at: string;
+    user: {
+        name: string;
+    };
+}
+
+interface Props {
+    orders: {
+        data: Order[];
+        links: any[];
+    };
+}
+
+export default function Index({ orders }: Props) {
+
+    const getStatusStyle = (status: string) => {
+        switch (status) {
+            case 'completed':
+                return 'bg-green-100 text-green-700';
+            case 'pending':
+                return 'bg-yellow-100 text-yellow-700';
+            case 'cancelled':
+                return 'bg-red-100 text-red-700';
+            default:
+                return 'bg-gray-100 text-gray-600';
+        }
+    };
+
+    return (
+        <AppLayout breadcrumbs={breadcrumbs}>
+            <Head title="Orders" />
+
+            <div className="p-4 md:p-8 space-y-6 max-w-6xl mx-auto">
+
+                {/* HEADER */}
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between">
+                        <CardTitle>Orders List</CardTitle>
+
+                        <Link href="/orders/create">
+                            <Button>Create Order</Button>
+                        </Link>
+                    </CardHeader>
+                </Card>
+
+                {/* TABLE */}
+                <Card>
+                    <CardContent className="p-0">
+
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead>#</TableHead>
+                                    <TableHead>Customer</TableHead>
+                                    <TableHead>Status</TableHead>
+                                    <TableHead>Total</TableHead>
+                                    <TableHead>Date</TableHead>
+                                    <TableHead className="text-right">Actions</TableHead>
+                                </TableRow>
+                            </TableHeader>
+
+                            <TableBody>
+                                {orders.data.length === 0 ? (
+                                    <TableRow>
+                                        <TableCell colSpan={6} className="text-center py-10">
+                                            No orders found
+                                        </TableCell>
+                                    </TableRow>
+                                ) : (
+                                    orders.data.map(order => (
+                                        <TableRow key={order.id}>
+
+                                            <TableCell className="font-medium">
+                                                #{order.id}
+                                            </TableCell>
+
+                                            <TableCell>
+                                                {order.user?.name ?? 'N/A'}
+                                            </TableCell>
+
+                                            <TableCell>
+                                                <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusStyle(order.status)}`}>
+                                                    {order.status}
+                                                </span>
+                                            </TableCell>
+
+                                            <TableCell className="font-semibold">
+                                                ₱{Number(order.total_amount).toLocaleString()}
+                                            </TableCell>
+
+                                            <TableCell>
+                                                {order.created_at}
+                                            </TableCell>
+
+                                            <TableCell className="text-right space-x-2">
+
+                                                {/* VIEW */}
+                                                <Link href={`/orders/${order.id}`}>
+                                                    <Button size="sm" variant="outline">
+                                                        View
+                                                    </Button>
+                                                </Link>
+
+                                                {/* EDIT */}
+                                                <Link href={`/orders/${order.id}/edit`}>
+                                                    <Button size="sm" variant="outline">
+                                                        Edit
+                                                    </Button>
+                                                </Link>
+
+                                                {/* ✅ FIXED INVOICE BUTTON (IMPORTANT) */}
+                                                <a
+                                                    href={`/orders/${order.id}/invoice`}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    <Button size="sm">
+                                                        Invoice
+                                                    </Button>
+                                                </a>
+
+                                            </TableCell>
+
+                                        </TableRow>
+                                    ))
+                                )}
+                            </TableBody>
+                        </Table>
+
+                    </CardContent>
+                </Card>
+
+                {/* PAGINATION */}
+                <div className="flex justify-center gap-2 flex-wrap">
+                    {orders.links.map((link, i) => (
+                        <Link
+                            key={i}
+                            href={link.url || '#'}
+                            className={`px-3 py-1 rounded border text-sm ${
+                                link.active
+                                    ? 'bg-blue-500 text-white'
+                                    : 'bg-white text-gray-700'
+                            } ${!link.url ? 'opacity-50 pointer-events-none' : ''}`}
+                            dangerouslySetInnerHTML={{ __html: link.label }}
+                        />
+                    ))}
+                </div>
+
+            </div>
+        </AppLayout>
+    );
+}
