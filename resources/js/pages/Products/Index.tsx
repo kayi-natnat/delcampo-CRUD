@@ -38,7 +38,7 @@ interface Product {
     name: string;
     price: number;
     description: string;
-    stock: number; // ⭐ ADDED STOCK
+    stock: number;
 }
 
 interface PageProps {
@@ -46,7 +46,6 @@ interface PageProps {
 }
 
 export default function Index() {
-
     const { products } = usePage<PageProps>().props;
 
     const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
@@ -77,14 +76,16 @@ export default function Index() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Products" />
 
-            <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
+            <div className="flex-1 space-y-4 p-4 md:p-8 pt-6 bg-orange-50 min-h-screen">
 
                 {/* HEADER */}
                 <div className="flex items-center justify-between">
-                    <h2 className="text-3xl font-bold">Products</h2>
+                    <h2 className="text-3xl font-bold text-orange-800">
+                        Products
+                    </h2>
 
                     <Link href={productRoutes.create().url}>
-                        <Button className="gap-2">
+                        <Button className="gap-2 bg-orange-600 hover:bg-orange-700 text-white">
                             <PlusCircle className="h-4 w-4" />
                             New Product
                         </Button>
@@ -97,64 +98,69 @@ export default function Index() {
                         placeholder="Search products..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="max-w-sm"
+                        className="max-w-sm border-orange-200 focus:ring-orange-500"
                     />
                 </div>
 
                 {/* TABLE */}
-                <Card>
-                    <CardContent className="p-0">
+                <Card className="border-orange-200 shadow-sm">
+                    <CardContent className="p-0 bg-white">
 
                         <Table>
                             <TableHeader>
-                                <TableRow>
-                                    <TableHead>Name</TableHead>
-                                    <TableHead>Price</TableHead>
-                                    <TableHead>Stock</TableHead> {/* ⭐ NEW */}
-                                    <TableHead>Description</TableHead>
-                                    <TableHead className="text-right">Actions</TableHead>
+                                <TableRow className="bg-orange-100">
+                                    <TableHead className="text-orange-800">Name</TableHead>
+                                    <TableHead className="text-orange-800">Price</TableHead>
+                                    <TableHead className="text-orange-800">Stock</TableHead>
+                                    <TableHead className="text-orange-800">Description</TableHead>
+                                    <TableHead className="text-right text-orange-800">Actions</TableHead>
                                 </TableRow>
                             </TableHeader>
 
                             <TableBody>
                                 {filteredProducts.length === 0 ? (
                                     <TableRow>
-                                        <TableCell colSpan={5} className="text-center py-8">
+                                        <TableCell colSpan={5} className="text-center py-8 text-orange-700">
                                             No products found
                                         </TableCell>
                                     </TableRow>
                                 ) : (
                                     filteredProducts.map((product) => (
-                                        <TableRow key={product.id}>
+                                        <TableRow
+                                            key={product.id}
+                                            className="hover:bg-orange-50"
+                                        >
 
                                             {/* NAME */}
                                             <TableCell className="font-medium">
                                                 <Link
                                                     href={productRoutes.edit(product.id).url}
-                                                    className="hover:underline"
+                                                    className="text-orange-700 hover:underline"
                                                 >
                                                     {product.name}
                                                 </Link>
                                             </TableCell>
 
                                             {/* PRICE */}
-                                            <TableCell>
+                                            <TableCell className="text-orange-700">
                                                 ₱{product.price.toLocaleString()}
                                             </TableCell>
 
-                                            {/* STOCK ⭐ NEW */}
+                                            {/* STOCK */}
                                             <TableCell>
-                                                <span className={
-                                                    product.stock <= 5
-                                                        ? "text-red-500 font-bold"
-                                                        : "text-green-600"
-                                                }>
+                                                <span
+                                                    className={
+                                                        product.stock <= 5
+                                                            ? 'text-red-500 font-bold'
+                                                            : 'text-orange-600 font-semibold'
+                                                    }
+                                                >
                                                     {product.stock}
                                                 </span>
                                             </TableCell>
 
                                             {/* DESCRIPTION */}
-                                            <TableCell className="max-w-md truncate">
+                                            <TableCell className="max-w-md truncate text-gray-700">
                                                 {product.description || '-'}
                                             </TableCell>
 
@@ -163,7 +169,11 @@ export default function Index() {
                                                 <div className="flex justify-end gap-2">
 
                                                     <Link href={productRoutes.edit(product.id).url}>
-                                                        <Button size="sm" variant="ghost">
+                                                        <Button
+                                                            size="sm"
+                                                            variant="ghost"
+                                                            className="text-orange-700 hover:bg-orange-100"
+                                                        >
                                                             <Edit className="h-4 w-4" />
                                                         </Button>
                                                     </Link>
@@ -171,6 +181,7 @@ export default function Index() {
                                                     <Button
                                                         size="sm"
                                                         variant="ghost"
+                                                        className="text-orange-700 hover:bg-orange-100"
                                                         onClick={() => handleDelete(product)}
                                                         disabled={processing}
                                                     >
@@ -190,24 +201,32 @@ export default function Index() {
                 </Card>
 
                 {/* DELETE DIALOG */}
-                <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
-                    <AlertDialogContent>
+                <AlertDialog
+                    open={isDeleteDialogOpen}
+                    onOpenChange={setIsDeleteDialogOpen}
+                >
+                    <AlertDialogContent className="border-orange-200">
                         <AlertDialogHeader>
-                            <AlertDialogTitle>Delete Product</AlertDialogTitle>
-                            <AlertDialogDescription>
+                            <AlertDialogTitle className="text-orange-800">
+                                Delete Product
+                            </AlertDialogTitle>
+                            <AlertDialogDescription className="text-orange-700">
                                 Are you sure you want to delete "{selectedProduct?.name}"?
                                 This action cannot be undone.
                             </AlertDialogDescription>
                         </AlertDialogHeader>
 
                         <AlertDialogFooter>
-                            <AlertDialogCancel disabled={processing}>
+                            <AlertDialogCancel
+                                disabled={processing}
+                                className="border-orange-300 text-orange-700 hover:bg-orange-100"
+                            >
                                 Cancel
                             </AlertDialogCancel>
 
                             <AlertDialogAction
                                 onClick={confirmDelete}
-                                className="bg-destructive text-white hover:bg-red-600"
+                                className="bg-orange-600 text-white hover:bg-orange-700"
                                 disabled={processing}
                             >
                                 {processing ? 'Deleting...' : 'Delete'}

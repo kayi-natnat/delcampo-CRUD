@@ -21,7 +21,6 @@ interface Props {
 }
 
 export default function Edit({ product }: Props) {
-
     const breadcrumbs: BreadcrumbItem[] = [
         {
             title: 'Products',
@@ -49,47 +48,58 @@ export default function Edit({ product }: Props) {
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title={`Edit ${product.name}`} />
 
-            <div className="flex flex-1 flex-col gap-4 p-4">
+            <div className="flex flex-1 flex-col gap-4 p-4 bg-orange-50 min-h-screen">
                 <div className="mx-auto w-full max-w-2xl">
 
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Edit Product</CardTitle>
-                            <CardDescription>
+                    <Card className="border-orange-200 shadow-sm">
+                        <CardHeader className="bg-orange-100 border-b border-orange-200">
+                            <CardTitle className="text-orange-800">
+                                Edit Product
+                            </CardTitle>
+                            <CardDescription className="text-orange-700">
                                 Update product details including stock
                             </CardDescription>
                         </CardHeader>
 
                         <form onSubmit={handleSubmit}>
-                            <CardContent className="space-y-4">
+                            <CardContent className="space-y-4 p-6 bg-white">
 
                                 {/* NAME */}
                                 <div className="space-y-2">
-                                    <Label>Product Name</Label>
+                                    <Label className="text-orange-700">
+                                        Product Name
+                                    </Label>
                                     <Input
                                         value={data.name}
+                                        className="border-orange-200 focus:ring-orange-500"
                                         onChange={(e) => setData('name', e.target.value)}
                                     />
                                 </div>
 
                                 {/* PRICE */}
                                 <div className="space-y-2">
-                                    <Label>Price</Label>
+                                    <Label className="text-orange-700">
+                                        Price
+                                    </Label>
                                     <Input
                                         type="number"
                                         value={data.price}
+                                        className="border-orange-200 focus:ring-orange-500"
                                         onChange={(e) =>
                                             setData('price', Number(e.target.value))
                                         }
                                     />
                                 </div>
 
-                                {/* STOCK ⭐ FIXED */}
+                                {/* STOCK */}
                                 <div className="space-y-2">
-                                    <Label>Stock</Label>
+                                    <Label className="text-orange-700">
+                                        Stock
+                                    </Label>
                                     <Input
                                         type="number"
                                         value={data.stock}
+                                        className="border-orange-200 focus:ring-orange-500"
                                         onChange={(e) =>
                                             setData('stock', Number(e.target.value))
                                         }
@@ -98,28 +108,36 @@ export default function Edit({ product }: Props) {
 
                                 {/* DESCRIPTION */}
                                 <div className="space-y-2">
-                                    <Label>Description</Label>
+                                    <Label className="text-orange-700">
+                                        Description
+                                    </Label>
                                     <Textarea
                                         value={data.description}
+                                        rows={4}
+                                        className="border-orange-200 focus:ring-orange-500"
                                         onChange={(e) =>
                                             setData('description', e.target.value)
                                         }
-                                        rows={4}
                                     />
                                 </div>
 
                             </CardContent>
 
-                            <CardFooter className="flex justify-end gap-2 border-t pt-6">
+                            <CardFooter className="flex justify-end gap-2 border-t border-orange-200 pt-6 bg-orange-50">
                                 <Button
                                     type="button"
                                     variant="outline"
+                                    className="border-orange-500 text-orange-700 hover:bg-orange-100"
                                     onClick={() => window.history.back()}
                                 >
                                     Cancel
                                 </Button>
 
-                                <Button type="submit" disabled={processing}>
+                                <Button
+                                    type="submit"
+                                    disabled={processing}
+                                    className="bg-orange-600 hover:bg-orange-700 text-white"
+                                >
                                     {processing ? 'Saving...' : 'Save Changes'}
                                 </Button>
                             </CardFooter>

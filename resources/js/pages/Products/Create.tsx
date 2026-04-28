@@ -3,7 +3,14 @@ import AppLayout from '@/layouts/app-layout';
 import productRoutes from '@/routes/products';
 import type { BreadcrumbItem } from '@/types';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardFooter,
+    CardHeader,
+    CardTitle
+} from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
@@ -20,12 +27,11 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 export default function Create() {
-
     const { data, setData, post, processing } = useForm({
         name: '',
         price: '',
         description: '',
-        stock: '', // ✅ ADDED STOCK
+        stock: '',
     });
 
     const handleSubmit = (e: React.FormEvent) => {
@@ -37,12 +43,14 @@ export default function Create() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Create Product" />
 
-            <div className="flex flex-1 flex-col gap-4 p-4">
+            <div className="flex flex-1 flex-col gap-4 p-4 bg-orange-50 min-h-screen">
                 <div className="mx-auto w-full max-w-2xl">
-                    <Card>
+                    <Card className="border-orange-200 shadow-sm">
                         <CardHeader>
-                            <CardTitle>Create New Product</CardTitle>
-                            <CardDescription>
+                            <CardTitle className="text-orange-800">
+                                Create New Product
+                            </CardTitle>
+                            <CardDescription className="text-orange-600">
                                 Add a product with stock quantity
                             </CardDescription>
                         </CardHeader>
@@ -52,19 +60,24 @@ export default function Create() {
 
                                 {/* NAME */}
                                 <div className="space-y-2">
-                                    <Label htmlFor="name">Product Name</Label>
+                                    <Label htmlFor="name" className="text-orange-700">
+                                        Product Name
+                                    </Label>
                                     <Input
                                         id="name"
                                         type="text"
                                         value={data.name}
                                         onChange={(e) => setData('name', e.target.value)}
                                         placeholder="Enter product name"
+                                        className="border-orange-200 focus:ring-orange-500"
                                     />
                                 </div>
 
                                 {/* PRICE */}
                                 <div className="space-y-2">
-                                    <Label htmlFor="price">Price (PHP)</Label>
+                                    <Label htmlFor="price" className="text-orange-700">
+                                        Price (PHP)
+                                    </Label>
                                     <Input
                                         id="price"
                                         type="number"
@@ -73,12 +86,15 @@ export default function Create() {
                                         value={data.price}
                                         onChange={(e) => setData('price', e.target.value)}
                                         placeholder="0.00"
+                                        className="border-orange-200 focus:ring-orange-500"
                                     />
                                 </div>
 
-                                {/* STOCK ⭐ NEW */}
+                                {/* STOCK */}
                                 <div className="space-y-2">
-                                    <Label htmlFor="stock">Stock Quantity</Label>
+                                    <Label htmlFor="stock" className="text-orange-700">
+                                        Stock Quantity
+                                    </Label>
                                     <Input
                                         id="stock"
                                         type="number"
@@ -86,33 +102,42 @@ export default function Create() {
                                         value={data.stock}
                                         onChange={(e) => setData('stock', e.target.value)}
                                         placeholder="Enter stock quantity"
+                                        className="border-orange-200 focus:ring-orange-500"
                                     />
                                 </div>
 
                                 {/* DESCRIPTION */}
                                 <div className="space-y-2">
-                                    <Label htmlFor="description">Description</Label>
+                                    <Label htmlFor="description" className="text-orange-700">
+                                        Description
+                                    </Label>
                                     <Textarea
                                         id="description"
                                         value={data.description}
                                         onChange={(e) => setData('description', e.target.value)}
                                         placeholder="Enter product description"
                                         rows={4}
+                                        className="border-orange-200 focus:ring-orange-500"
                                     />
                                 </div>
 
                             </CardContent>
 
-                            <CardFooter className="flex justify-end gap-2 border-t pt-6">
+                            <CardFooter className="flex justify-end gap-2 border-t border-orange-100 pt-6">
                                 <Button
                                     type="button"
                                     variant="outline"
                                     onClick={() => window.history.back()}
+                                    className="border-orange-300 text-orange-700 hover:bg-orange-100"
                                 >
                                     Cancel
                                 </Button>
 
-                                <Button type="submit" disabled={processing}>
+                                <Button
+                                    type="submit"
+                                    disabled={processing}
+                                    className="bg-orange-600 hover:bg-orange-700 text-white"
+                                >
                                     {processing ? 'Creating...' : 'Create Product'}
                                 </Button>
                             </CardFooter>

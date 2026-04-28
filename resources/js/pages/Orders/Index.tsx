@@ -12,7 +12,7 @@ import {
 import {
     Table,
     TableBody,
-    TableCell,  
+    TableCell,
     TableHead,
     TableHeader,
     TableRow,
@@ -46,9 +46,9 @@ export default function Index({ orders }: Props) {
     const getStatusStyle = (status: string) => {
         switch (status) {
             case 'completed':
-                return 'bg-green-100 text-green-700';
+                return 'bg-orange-100 text-orange-700';
             case 'pending':
-                return 'bg-yellow-100 text-yellow-700';
+                return 'bg-amber-100 text-amber-700';
             case 'cancelled':
                 return 'bg-red-100 text-red-700';
             default:
@@ -60,26 +60,30 @@ export default function Index({ orders }: Props) {
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Orders" />
 
-            <div className="p-4 md:p-8 space-y-6 max-w-6xl mx-auto">
+            <div className="p-4 md:p-8 space-y-6 max-w-6xl mx-auto bg-orange-50 min-h-screen">
 
                 {/* HEADER */}
-                <Card>
+                <Card className="border-orange-200">
                     <CardHeader className="flex flex-row items-center justify-between">
-                        <CardTitle>Orders List</CardTitle>
+                        <CardTitle className="text-orange-800">
+                            Orders List
+                        </CardTitle>
 
                         <Link href="/orders/create">
-                            <Button>Create Order</Button>
+                            <Button className="bg-orange-600 hover:bg-orange-700 text-white">
+                                Create Order
+                            </Button>
                         </Link>
                     </CardHeader>
                 </Card>
 
                 {/* TABLE */}
-                <Card>
+                <Card className="border-orange-200">
                     <CardContent className="p-0">
 
                         <Table>
                             <TableHeader>
-                                <TableRow>
+                                <TableRow className="bg-orange-100">
                                     <TableHead>#</TableHead>
                                     <TableHead>Customer</TableHead>
                                     <TableHead>Status</TableHead>
@@ -92,15 +96,18 @@ export default function Index({ orders }: Props) {
                             <TableBody>
                                 {orders.data.length === 0 ? (
                                     <TableRow>
-                                        <TableCell colSpan={6} className="text-center py-10">
+                                        <TableCell colSpan={6} className="text-center py-10 text-orange-700">
                                             No orders found
                                         </TableCell>
                                     </TableRow>
                                 ) : (
                                     orders.data.map(order => (
-                                        <TableRow key={order.id}>
+                                        <TableRow
+                                            key={order.id}
+                                            className="hover:bg-orange-50 transition-colors"
+                                        >
 
-                                            <TableCell className="font-medium">
+                                            <TableCell className="font-medium text-orange-800">
                                                 #{order.id}
                                             </TableCell>
 
@@ -109,12 +116,14 @@ export default function Index({ orders }: Props) {
                                             </TableCell>
 
                                             <TableCell>
-                                                <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusStyle(order.status)}`}>
+                                                <span
+                                                    className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusStyle(order.status)}`}
+                                                >
                                                     {order.status}
                                                 </span>
                                             </TableCell>
 
-                                            <TableCell className="font-semibold">
+                                            <TableCell className="font-semibold text-orange-700">
                                                 ₱{Number(order.total_amount).toLocaleString()}
                                             </TableCell>
 
@@ -126,25 +135,36 @@ export default function Index({ orders }: Props) {
 
                                                 {/* VIEW */}
                                                 <Link href={`/orders/${order.id}`}>
-                                                    <Button size="sm" variant="outline">
+                                                    <Button
+                                                        size="sm"
+                                                        variant="outline"
+                                                        className="border-orange-300 text-orange-700 hover:bg-orange-100"
+                                                    >
                                                         View
                                                     </Button>
                                                 </Link>
 
                                                 {/* EDIT */}
                                                 <Link href={`/orders/${order.id}/edit`}>
-                                                    <Button size="sm" variant="outline">
+                                                    <Button
+                                                        size="sm"
+                                                        variant="outline"
+                                                        className="border-orange-300 text-orange-700 hover:bg-orange-100"
+                                                    >
                                                         Edit
                                                     </Button>
                                                 </Link>
 
-                                                {/* ✅ FIXED INVOICE BUTTON (IMPORTANT) */}
+                                                {/* INVOICE */}
                                                 <a
                                                     href={`/orders/${order.id}/invoice`}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                 >
-                                                    <Button size="sm">
+                                                    <Button
+                                                        size="sm"
+                                                        className="bg-orange-600 hover:bg-orange-700 text-white"
+                                                    >
                                                         Invoice
                                                     </Button>
                                                 </a>
@@ -168,8 +188,8 @@ export default function Index({ orders }: Props) {
                             href={link.url || '#'}
                             className={`px-3 py-1 rounded border text-sm ${
                                 link.active
-                                    ? 'bg-blue-500 text-white'
-                                    : 'bg-white text-gray-700'
+                                    ? 'bg-orange-600 text-white border-orange-600'
+                                    : 'bg-white text-orange-700 border-orange-200'
                             } ${!link.url ? 'opacity-50 pointer-events-none' : ''}`}
                             dangerouslySetInnerHTML={{ __html: link.label }}
                         />

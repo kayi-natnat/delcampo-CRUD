@@ -83,39 +83,48 @@ export default function Edit() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title={`Edit Order #${order.id}`} />
 
-            <div className="p-4 md:p-8 space-y-6 max-w-5xl mx-auto">
+            <div className="p-4 md:p-8 space-y-6 max-w-5xl mx-auto bg-orange-50 min-h-screen">
 
                 {/* HEADER */}
-                <Card>
+                <Card className="border-orange-200 shadow-sm">
                     <CardHeader className="flex justify-between items-center">
-                        <CardTitle>Edit Order #{order.id}</CardTitle>
+                        <CardTitle className="text-orange-800">
+                            Edit Order #{order.id}
+                        </CardTitle>
 
                         <Link href="/orders">
-                            <Button variant="outline">Back</Button>
+                            <Button
+                                variant="outline"
+                                className="border-orange-600 text-orange-700 hover:bg-orange-100"
+                            >
+                                Back
+                            </Button>
                         </Link>
                     </CardHeader>
                 </Card>
 
                 {/* ORDER INFO */}
-                <Card>
+                <Card className="border-orange-200 shadow-sm">
                     <CardHeader>
-                        <CardTitle>Order Information</CardTitle>
+                        <CardTitle className="text-orange-800">
+                            Order Information
+                        </CardTitle>
                     </CardHeader>
 
                     <CardContent className="space-y-4">
 
                         <div>
-                            <p className="text-sm text-gray-500">Customer</p>
-                            <p className="font-medium">
+                            <p className="text-sm text-orange-700">Customer</p>
+                            <p className="font-medium text-gray-800">
                                 {order.user?.name ?? 'N/A'}
                             </p>
                         </div>
 
                         <div>
-                            <p className="text-sm text-gray-500 mb-1">Status</p>
+                            <p className="text-sm text-orange-700 mb-1">Status</p>
 
                             <Select value={status} onValueChange={setStatus}>
-                                <SelectTrigger>
+                                <SelectTrigger className="border-orange-200 focus:ring-orange-500">
                                     <SelectValue />
                                 </SelectTrigger>
 
@@ -133,7 +142,9 @@ export default function Edit() {
                             </Select>
 
                             <div className="mt-2">
-                                <span className={`px-3 py-1 text-xs rounded-full font-semibold ${getStatusStyle(status)}`}>
+                                <span
+                                    className={`px-3 py-1 text-xs rounded-full font-semibold ${getStatusStyle(status)}`}
+                                >
                                     {status}
                                 </span>
                             </div>
@@ -142,17 +153,19 @@ export default function Edit() {
                     </CardContent>
                 </Card>
 
-                {/* ITEMS (READ ONLY) */}
-                <Card>
+                {/* ITEMS */}
+                <Card className="border-orange-200 shadow-sm">
                     <CardHeader>
-                        <CardTitle>Order Items</CardTitle>
+                        <CardTitle className="text-orange-800">
+                            Order Items
+                        </CardTitle>
                     </CardHeader>
 
                     <CardContent className="p-0">
 
                         <Table>
                             <TableHeader>
-                                <TableRow>
+                                <TableRow className="bg-orange-100">
                                     <TableHead>Product ID</TableHead>
                                     <TableHead>Quantity</TableHead>
                                     <TableHead>Price</TableHead>
@@ -163,19 +176,25 @@ export default function Edit() {
                             <TableBody>
                                 {order.items.length === 0 ? (
                                     <TableRow>
-                                        <TableCell colSpan={4} className="text-center py-6">
+                                        <TableCell
+                                            colSpan={4}
+                                            className="text-center py-6 text-orange-700"
+                                        >
                                             No items
                                         </TableCell>
                                     </TableRow>
                                 ) : (
                                     order.items.map(item => (
-                                        <TableRow key={item.id}>
+                                        <TableRow
+                                            key={item.id}
+                                            className="hover:bg-orange-50"
+                                        >
                                             <TableCell>{item.product_id}</TableCell>
                                             <TableCell>{item.quantity}</TableCell>
                                             <TableCell>
                                                 ₱{Number(item.price).toLocaleString()}
                                             </TableCell>
-                                            <TableCell>
+                                            <TableCell className="font-semibold text-orange-700">
                                                 ₱{(item.price * item.quantity).toLocaleString()}
                                             </TableCell>
                                         </TableRow>
@@ -188,13 +207,13 @@ export default function Edit() {
                 </Card>
 
                 {/* TOTAL */}
-                <Card>
+                <Card className="border-orange-200 shadow-sm">
                     <CardContent className="flex justify-between p-6">
-                        <span className="text-lg font-medium">
+                        <span className="text-lg font-medium text-orange-800">
                             Total Amount
                         </span>
 
-                        <span className="text-2xl font-bold text-green-600">
+                        <span className="text-2xl font-bold text-orange-600">
                             ₱{Number(order.total_amount).toLocaleString()}
                         </span>
                     </CardContent>
@@ -202,7 +221,10 @@ export default function Edit() {
 
                 {/* ACTION */}
                 <div className="flex justify-end">
-                    <Button onClick={submit}>
+                    <Button
+                        onClick={submit}
+                        className="bg-orange-600 hover:bg-orange-700 text-white"
+                    >
                         Update Order
                     </Button>
                 </div>

@@ -102,25 +102,37 @@ export default function Create() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Create Order" />
 
-            <div className="p-4 md:p-8 space-y-6 max-w-5xl mx-auto">
+            <div className="p-4 md:p-8 space-y-6 max-w-5xl mx-auto bg-orange-50 min-h-screen">
 
                 {/* HEADER */}
-                <Card className="shadow-sm">
+                <Card className="border-orange-200 shadow-sm">
                     <CardHeader className="flex flex-row items-center justify-between">
-                        <CardTitle>Create New Order</CardTitle>
+                        <CardTitle className="text-orange-800">
+                            Create New Order
+                        </CardTitle>
 
                         <Link href="/orders">
-                            <Button variant="outline">Back</Button>
+                            <Button
+                                variant="outline"
+                                className="border-orange-600 text-orange-700 hover:bg-orange-100"
+                            >
+                                Back
+                            </Button>
                         </Link>
                     </CardHeader>
                 </Card>
 
                 {/* ITEMS */}
-                <Card className="shadow-sm">
+                <Card className="border-orange-200">
                     <CardHeader className="flex justify-between items-center">
-                        <CardTitle>Order Items</CardTitle>
+                        <CardTitle className="text-orange-800">
+                            Order Items
+                        </CardTitle>
 
-                        <Button onClick={addItem}>
+                        <Button
+                            onClick={addItem}
+                            className="bg-orange-600 hover:bg-orange-700 text-white"
+                        >
                             + Add Product
                         </Button>
                     </CardHeader>
@@ -128,7 +140,7 @@ export default function Create() {
                     <CardContent className="space-y-4">
 
                         {items.length === 0 && (
-                            <div className="text-center py-10 text-gray-500">
+                            <div className="text-center py-10 text-orange-700">
                                 No items added yet.
                             </div>
                         )}
@@ -136,12 +148,12 @@ export default function Create() {
                         {items.map((item, index) => (
                             <div
                                 key={index}
-                                className="grid grid-cols-12 gap-3 items-end border rounded-xl p-4"
+                                className="grid grid-cols-12 gap-3 items-end border border-orange-100 rounded-xl p-4 bg-white"
                             >
 
                                 {/* PRODUCT */}
                                 <div className="col-span-4">
-                                    <label className="text-xs text-gray-500">
+                                    <label className="text-xs text-orange-700">
                                         Product
                                     </label>
 
@@ -150,7 +162,7 @@ export default function Create() {
                                             updateItem(index, 'product', value)
                                         }
                                     >
-                                        <SelectTrigger>
+                                        <SelectTrigger className="border-orange-200 focus:ring-orange-500">
                                             <SelectValue placeholder="Select product" />
                                         </SelectTrigger>
 
@@ -170,7 +182,7 @@ export default function Create() {
 
                                 {/* QTY */}
                                 <div className="col-span-2">
-                                    <label className="text-xs text-gray-500">
+                                    <label className="text-xs text-orange-700">
                                         Qty
                                     </label>
 
@@ -178,6 +190,7 @@ export default function Create() {
                                         type="number"
                                         min={1}
                                         value={item.quantity}
+                                        className="border-orange-200 focus:ring-orange-500"
                                         onChange={(e) =>
                                             updateItem(
                                                 index,
@@ -196,20 +209,27 @@ export default function Create() {
 
                                 {/* PRICE */}
                                 <div className="col-span-2">
-                                    <label className="text-xs text-gray-500">
+                                    <label className="text-xs text-orange-700">
                                         Price
                                     </label>
-                                    <Input value={item.price} disabled />
+
+                                    <Input
+                                        value={item.price}
+                                        disabled
+                                        className="bg-orange-50"
+                                    />
                                 </div>
 
                                 {/* SUBTOTAL */}
                                 <div className="col-span-2">
-                                    <label className="text-xs text-gray-500">
+                                    <label className="text-xs text-orange-700">
                                         Subtotal
                                     </label>
+
                                     <Input
                                         value={item.price * item.quantity}
                                         disabled
+                                        className="bg-orange-50 font-semibold text-orange-700"
                                     />
                                 </div>
 
@@ -222,19 +242,20 @@ export default function Create() {
                                         Remove
                                     </Button>
                                 </div>
+
                             </div>
                         ))}
                     </CardContent>
                 </Card>
 
                 {/* TOTAL */}
-                <Card className="shadow-sm">
+                <Card className="border-orange-200">
                     <CardContent className="flex justify-between items-center p-6">
-                        <span className="text-lg font-medium">
+                        <span className="text-lg font-medium text-orange-800">
                             Grand Total
                         </span>
 
-                        <span className="text-2xl font-bold text-green-600">
+                        <span className="text-2xl font-bold text-orange-600">
                             ₱{grandTotal.toLocaleString()}
                         </span>
                     </CardContent>
@@ -245,7 +266,7 @@ export default function Create() {
                     <Button
                         onClick={submit}
                         disabled={hasStockError || items.length === 0}
-                        className="px-6"
+                        className="px-6 bg-orange-600 hover:bg-orange-700 text-white"
                     >
                         Create Order
                     </Button>
